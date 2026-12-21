@@ -7,6 +7,9 @@
 	<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
 	<link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
 	<link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
 	<style>
 	/*
 		This style tag contains only the CSS necessary for the first load of the page, the rest is deferred at the end of the body for improved performance.
@@ -17,6 +20,10 @@
 		margin:0;
 		font: 400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
 		color: rgb(30,30,30);
+	}
+
+	code {
+		font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	}
 
 	.fade {
@@ -40,10 +47,41 @@
 		justify-content: center;
 		transition: .5s opacity;
 	}
+
+	/* Needed on first load so that the loading screen is already dark when dark mode was saved */
+	.darkmode,
+	.darkmode .header,
+	.darkmode .firstscreen {
+		background-color: black !important;
+		color: white !important;
+	}
+
+	.darkmode,
+	.darkmode .header {
+		transition: .5s;
+	}
+
+	/*
+		The sky canvas must get its CSS size before starrysky.js runs: without it, the canvas's layout size
+		follows its pixel size, so every resize multiplies it by devicePixelRatio until the browser gives up.
+	*/
+	.sky {
+		display: block;
+		width: 100%;
+		height: 70vh;
+		min-height: 500px;
+		background-color: rgb(0, 0, 30);
+	}
 	</style>
 </head>
 
 <body>
+<script>
+	// Inline and first in the body: restores the saved mode before anything is painted
+	if (localStorage.getItem('theme') === 'dark') {
+		document.body.classList.add('darkmode');
+	}
+</script>
 <div class="firstscreen">
 	<h2><code>Jasper Brumter</code></h2>
 	<div id="name-underline" class="underline mt-30 mb-10"></div>
@@ -86,31 +124,23 @@
 
 	<div class="content">
 		<div class="section">
-			<h2 class="title mt-10 mb-10">
-				<code>
-					about
-				</code>
-			</h2>
-			<div class="underline mb-10"></div>
-			<div>
-				<p>
-					Hello, my name is Jasper and I am a web developer currently working for <a href="https://lmpg.com" target="_blank">Lumenpulse Group</a> in Montreal, Canada. I like to have fun with <code>Javascript</code> and enjoy problem-solving.
-				</p>
-				<br>
-				<p>
-					You can find my CV <a href="https://jasperBrumter.github.io/profile/assets/CV2022FR.pdf" target="_blank">here</a>.
-				</p>
+			<div class="terminal mt-10">
+				<h2 class="terminal-title">$ ~/jasperbrumter/about</h2>
+				<div class="terminal-body">
+					<p>Hello, my name is Jasper and I am a web developer currently working for <a href="https://lmpg.com" target="_blank">Lumenpulse Group</a> in Montreal, Canada. I like to have fun with <code>Javascript</code> and enjoy problem-solving.</p>
+					<p>You can find my CV in <a href="./assets/CV-Jasper-Brumter-EN.pdf" target="_blank">English</a> or <a href="./assets/CV-Jasper-Brumter-FR.pdf" target="_blank">French</a>.<span class="terminal-cursor"></span></p>
+				</div>
 			</div>
 		</div>
 		<br>
 
 		<div class="section">
-			<h2 class="title mt-30 mb-10">
-				<code>
-					professional work
-				</code>
-			</h2>
-			<div class="underline mb-10"></div>
+			<div class="terminal mt-30">
+				<h2 class="terminal-title">$ ~/jasperbrumter/professional-work</h2>
+				<div class="terminal-body">
+					<p>Sites I build and maintain for the brands of Lumenpulse Group<span class="terminal-cursor"></span></p>
+				</div>
+			</div>
 			<div>
 				<div class="projects mt-10">
 					<article class="project">
@@ -118,7 +148,7 @@
 						<div class="project-body">
 							<div class="project-header">
 								<h3 class="project-title"><a class="project-link" href="https://lmpg.com" target="_blank">LMPG</a></h3>
-								<span class="project-year">2018 – present</span>
+								<span class="project-year">2019 – present</span>
 							</div>
 							<p class="project-description">Corporate site for LMPG Inc., the group behind specification-grade LED lighting brands.</p>
 							<div class="project-tags">
@@ -131,7 +161,7 @@
 						<div class="project-body">
 							<div class="project-header">
 								<h3 class="project-title"><a class="project-link" href="https://lumenpulse.com" target="_blank">Lumenpulse</a></h3>
-								<span class="project-year">2018 – present</span>
+								<span class="project-year">2019 – present</span>
 							</div>
 							<p class="project-description">High-performance architectural LED lighting for commercial, institutional and urban spaces.</p>
 							<div class="project-tags">
@@ -157,7 +187,7 @@
 						<div class="project-body">
 							<div class="project-header">
 								<h3 class="project-title"><a class="project-link" href="https://fluxwerx.com" target="_blank">Fluxwerx</a></h3>
-								<span class="project-year">2018 – present</span>
+								<span class="project-year">2019 – present</span>
 							</div>
 							<p class="project-description">Industrial design, optical engineering and LED technology in one lighting brand.</p>
 							<div class="project-tags">
@@ -196,7 +226,7 @@
 						<div class="project-body">
 							<div class="project-header">
 								<h3 class="project-title"><a class="project-link" href="https://www.sternberglighting.com" target="_blank">Sternberg</a></h3>
-								<span class="project-year">2018 – present</span>
+								<span class="project-year">2019 – present</span>
 							</div>
 							<p class="project-description">Outdoor, urban and traditional lighting for municipal, landscape, campus and commercial projects.</p>
 							<div class="project-tags">
@@ -236,12 +266,12 @@
 		<br>
 
 		<div class="section">
-			<h2 class="title mt-30 mb-10">
-				<code>
-					projects
-				</code>
-			</h2>
-			<div class="underline mb-10"></div>
+			<div class="terminal mt-30">
+				<h2 class="terminal-title">$ ~/jasperbrumter/projects</h2>
+				<div class="terminal-body">
+					<p>Side projects, written by hand<span class="terminal-cursor"></span></p>
+				</div>
+			</div>
 			<div>
 				<div class="projects mt-10">
 					<article class="project">
@@ -305,12 +335,12 @@
 		</div>
 		<br>
 		<div class="section">
-			<h2 class="title mt-30 mb-10">
-				<code>
-					partnered with AI
-				</code>
-			</h2>
-			<div class="underline mb-10"></div>
+			<div class="terminal mt-30">
+				<h2 class="terminal-title">$ ~/jasperbrumter/partnered-with-ai</h2>
+				<div class="terminal-body">
+					<p>Built in collaboration with an AI coding assistant<span class="terminal-cursor"></span></p>
+				</div>
+			</div>
 			<div>
 				<div class="projects mt-10">
 					<article class="project">
@@ -374,12 +404,12 @@
 		<br>
 
 		<div class="section">
-			<h2 class="title mt-30 mb-10">
-				<code>
-					stack
-				</code>
-			</h2>
-			<div class="underline mb-10"></div>
+			<div class="terminal mt-30">
+				<h2 class="terminal-title">$ ~/jasperbrumter/stack</h2>
+				<div class="terminal-body">
+					<p>These are the languages and frameworks that I'm most comfortable with<span class="terminal-cursor"></span></p>
+				</div>
+			</div>
 
 			<div>
 				<h3 class="stack-group mt-10 mb-10"><code>languages</code></h3>
@@ -463,12 +493,6 @@ a {
 }
 
 
-.darkmode {
-	background-color: black !important;
-	color: white !important;
-	transition: .5s;
-}
-
 .darkmode a {
 	color: lightblue;
 }
@@ -514,14 +538,6 @@ a {
 .header img:hover {
 	opacity: .5;
 	transition: .2s;
-}
-
-.sky {
-	display: block;
-	width: 100%;
-	height: 70vh;
-	min-height: 500px;
-	background-color: rgb(0, 0, 30);
 }
 
 .subtitle {
@@ -710,6 +726,56 @@ a {
 
 .darkmode .project-tag {
 	background-color: rgb(50,50,65);
+}
+
+/* Section header styled as a terminal prompt: green path, then the text below it, all in one font size */
+.terminal {
+	margin-bottom: 10px;
+	padding: 8px 12px;
+	border-radius: 6px;
+	background-color: rgb(25,25,30);
+	color: rgb(220,220,220);
+	font: 400 14px/1.5 "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.terminal-title {
+	overflow-wrap: anywhere;
+	color: rgb(80,220,120);
+	font-size: inherit;
+	font-weight: 600;
+}
+
+.terminal-body p {
+	margin-top: 4px;
+}
+
+.terminal a {
+	color: lightblue;
+	text-decoration: underline;
+}
+
+.terminal-cursor {
+	display: inline-block;
+	width: .6em;
+	height: 1.1em;
+	margin-left: 4px;
+	vertical-align: text-bottom;
+	background-color: rgb(220,220,220);
+	animation: terminal-blink 1s steps(1) infinite;
+}
+
+@keyframes terminal-blink {
+	50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.terminal-cursor {
+		animation: none;
+	}
+}
+
+.darkmode .terminal {
+	border: 1px solid rgb(60,60,70);
 }
 
 .stack-group {

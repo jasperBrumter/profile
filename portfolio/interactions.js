@@ -1,4 +1,5 @@
 document.getElementById('darkmode').addEventListener('click', () => {
-	body.classList.toggle('darkmode');
-	header.classList.toggle('darkmode');
+	const isDark = body.classList.toggle('darkmode');
+	// Remember the choice; index.html reads it on load. Unlike cookies, this also works when opened as a local file
+	localStorage.setItem('theme', isDark ? 'dark' : 'light');
 })

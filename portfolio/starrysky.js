@@ -162,7 +162,7 @@
 	};
 
 
-	// Watch the canvas itself: the sky's CSS loads after this script, so its size changes after load
+	// Watch the canvas itself: its size changes with the layout, not only with the window
 	new ResizeObserver(resize).observe(sky);
 	// Zoom or moving to another screen can change the pixel ratio without changing the size
 	window.addEventListener('resize', resize);
