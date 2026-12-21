@@ -48,7 +48,7 @@
 		transition: .5s opacity;
 	}
 
-	/* Needed on first load so that the loading screen is already dark when dark mode was saved */
+	/* Needed on first load so that the loading screen is already dark */
 	.darkmode,
 	.darkmode .header,
 	.darkmode .firstscreen {
@@ -77,8 +77,8 @@
 
 <body>
 <script>
-	// Inline and first in the body: restores the saved mode before anything is painted
-	if (localStorage.getItem('theme') === 'dark') {
+	// Inline and first in the body: dark by default, unless light mode was saved, before anything is painted
+	if (localStorage.getItem('theme') !== 'light') {
 		document.body.classList.add('darkmode');
 	}
 </script>
